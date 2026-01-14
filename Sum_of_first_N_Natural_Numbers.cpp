@@ -1,25 +1,35 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void printNum(int sum, int N, int count)
+// void printNum(int sum, int N, int count)
+// {
+//     if (count > N)
+//     {
+//         cout << sum;
+//         return;
+//     }
+//     else
+//     {
+//         // cout << "runs " << count;
+//         printNum(sum + count, N, count + 1);
+//     }
+// }
+
+int sum(int N)
 {
-    if (count > N)
+    if (N == 0)
     {
-        cout << sum;
-        return;
+        return 0;
     }
-    else
-    {
-        // cout << "runs " << count;
-        printNum(sum + count, N, count + 1);
-    }
+    return N + sum(N - 1);
 }
 
 int main()
 {
-    int sum = 0;
-    int count = 1;
+    // int sum = 0;
+    // int count = 1;
     int N = 5;
-    printNum(sum, N, count);
+    cout << sum(N);
+    // printNum(sum, N, count);
     return 0;
 }
